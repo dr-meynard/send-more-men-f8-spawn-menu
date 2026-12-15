@@ -1,0 +1,12 @@
+{
+  "name": "SEND MORE MEN — F8 Spawn Point Menu",
+  "version": "1.0.0",
+  "mods": [
+    {
+      "id": "autospawn",
+      "name": "F8 刷兵点菜单 / F8 Spawn Point Menu",
+      "entry": "./autospawn/index.js",
+      "enabled": true
+    }
+  ]
+}
