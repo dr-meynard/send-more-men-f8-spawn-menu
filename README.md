@@ -4,6 +4,7 @@ A standalone auto-spawn mod for **SEND MORE MEN** (Steam AppID 5571410, tested o
 
 * **Chinese documentation:** [README.zh-CN.md](README.zh-CN.md)
 * **Steam Workshop description:** [WORKSHOP.md](WORKSHOP.md)
+* **Steam Workshop page:** https://steamcommunity.com/sharedfiles/filedetails/?id=3856660175
 * **Repository:** [dr-meynard/send-more-men-f8-spawn-menu](https://github.com/dr-meynard/send-more-men-f8-spawn-menu)
 * **Release:** [v1.0.0](https://github.com/dr-meynard/send-more-men-f8-spawn-menu/releases/tag/v1.0.0)
 

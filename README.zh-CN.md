@@ -4,6 +4,7 @@
 
 * **英文文档：** [README.md](README.md)
 * **Steam 创意工坊说明：** [WORKSHOP.md](WORKSHOP.md)
+* **Steam 创意工坊页面：** https://steamcommunity.com/sharedfiles/filedetails/?id=3856660175
 * **GitHub 仓库：** [dr-meynard/send-more-men-f8-spawn-menu](https://github.com/dr-meynard/send-more-men-f8-spawn-menu)
 * **Release 下载：** [v1.0.0](https://github.com/dr-meynard/send-more-men-f8-spawn-menu/releases/tag/v1.0.0)
 
