@@ -254,7 +254,7 @@ function Patch-IndexHtml {
   $Text = $Text.Replace($atlasConstOld, $atlasConstNew)
 
   # 11. Menu key hook: the game installs window keydown capture listeners that swallow
-  #     keys like F10/Escape before late mod listeners run. Install a small early capture
+  #     keys like F8/Escape before late mod listeners run. Install a small early capture
   #     listener in <head> that forwards to window.__smmEarlyKey (set by the menu mod).
   if (-not $Text.Contains('window.__smmKeyHook')) {
     if (-not $Text.Contains('</head>')) { throw "Could not locate </head> in app/index.html" }

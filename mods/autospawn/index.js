@@ -703,8 +703,6 @@ export function init(M, registry) {
       if (e.stopImmediatePropagation) e.stopImmediatePropagation();
       ui.open = !ui.open;
       if (ui.open) {
-        try { if (window.__smmMenu && window.__smmMenu.close) window.__smmMenu.close(); } catch (_) {}
-        try { if (window.__smmToolboxAPI && window.__smmToolboxAPI.close) window.__smmToolboxAPI.close(); } catch (_) {}
         render();
       } else render();
       return true;
