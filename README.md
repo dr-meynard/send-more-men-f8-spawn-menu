@@ -1,12 +1,12 @@
 # SEND MORE MEN — F8 Spawn Point Menu
 
-A standalone auto-spawn mod for **SEND MORE MEN** (Steam AppID 5571410, tested on v1.11.5) that lets you feed both sides of any battle from a single in-game **F8** menu.
+A standalone auto-spawn mod for **SEND MORE MEN** (Steam AppID 5571410, tested on v1.11.5 - v1.11.7) that lets you feed both sides of any battle from a single in-game **F8** menu.
 
 * **Chinese documentation:** [README.zh-CN.md](README.zh-CN.md)
 * **Steam Workshop description:** [WORKSHOP.md](WORKSHOP.md)
 * **Steam Workshop page:** https://steamcommunity.com/sharedfiles/filedetails/?id=3856660175
 * **Repository:** [dr-meynard/send-more-men-f8-spawn-menu](https://github.com/dr-meynard/send-more-men-f8-spawn-menu)
-* **Release:** [v1.0.0](https://github.com/dr-meynard/send-more-men-f8-spawn-menu/releases/tag/v1.0.0)
+* **Release:** [v1.0.1](https://github.com/dr-meynard/send-more-men-f8-spawn-menu/releases/tag/v1.0.1)
 
 All menu text follows the game language (**English / Simplified Chinese**).
 
@@ -39,7 +39,7 @@ Notes:
 
 * The installer modifies `resources/app.asar`; after a **game update** simply run `install_mod.bat` again (it refreshes its vanilla backup automatically).
 * Do **not** stack it with other mods that patch `app.asar`; use one package at a time.
-* Tested on SEND MORE MEN **v1.11.5** (Windows).
+* Tested on SEND MORE MEN **v1.11.5 - v1.11.7** (Windows; v1.11.7 verified 2026-12-16).
 
 ## Quick usage
 

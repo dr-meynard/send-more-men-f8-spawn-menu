@@ -1,12 +1,12 @@
 # SEND MORE MEN — F8 刷兵点菜单
 
-适用于 **SEND MORE MEN**（Steam AppID 5571410，已在 v1.11.5 测试）的独立自动刷兵 Mod，通过游戏内 **F8** 菜单给战斗双方持续刷兵。
+适用于 **SEND MORE MEN**（Steam AppID 5571410，已在 v1.11.5 – v1.11.7 测试）的独立自动刷兵 Mod，通过游戏内 **F8** 菜单给战斗双方持续刷兵。
 
 * **英文文档：** [README.md](README.md)
 * **Steam 创意工坊说明：** [WORKSHOP.md](WORKSHOP.md)
 * **Steam 创意工坊页面：** https://steamcommunity.com/sharedfiles/filedetails/?id=3856660175
 * **GitHub 仓库：** [dr-meynard/send-more-men-f8-spawn-menu](https://github.com/dr-meynard/send-more-men-f8-spawn-menu)
-* **Release 下载：** [v1.0.0](https://github.com/dr-meynard/send-more-men-f8-spawn-menu/releases/tag/v1.0.0)
+* **Release 下载：** [v1.0.1](https://github.com/dr-meynard/send-more-men-f8-spawn-menu/releases/tag/v1.0.1)
 
 界面文字跟随游戏语言自动切换（**简体中文 / English**）。
 
@@ -39,7 +39,7 @@
 
 * 安装器会修改 `resources/app.asar`；**游戏更新后重新运行一次 `install_mod.bat`** 即可（它会自动刷新原版备份）。
 * 请勿与其他修改 `app.asar` 的 Mod 叠加使用，一次只装一个包。
-* 已在 SEND MORE MEN **v1.11.5**（Windows）测试。
+* 已在 SEND MORE MEN **v1.11.5 – v1.11.7**（Windows）测试（1.11.7 于 2026-12-16 验证）。
 
 ## 快速使用
 

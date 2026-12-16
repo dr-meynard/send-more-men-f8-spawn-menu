@@ -4,7 +4,7 @@
 
 [h2]下载 / Download[/h2]
 GitHub 仓库 / Repository: https://github.com/dr-meynard/send-more-men-f8-spawn-menu
-Release v1.0.0: https://github.com/dr-meynard/send-more-men-f8-spawn-menu/releases/tag/v1.0.0
+Release v1.0.1: https://github.com/dr-meynard/send-more-men-f8-spawn-menu/releases/tag/v1.0.1
 
 本创意工坊条目只作为分发页面（游戏创意工坊目前仅支持单位 Mod），完整 Mod 在 GitHub 安装包中。
 This Workshop item is a distribution page only (the Workshop currently supports unit mods only). The full mod is in the GitHub package.
@@ -33,7 +33,7 @@ This Workshop item is a distribution page only (the Workshop currently supports 
 [*]运行 [b]install_mod.bat[/b]（自动查找 Steam 游戏目录、备份 app.asar、打补丁并安装 Mod）。
 [*]启动游戏，进入战斗后按 [b]F8[/b] 打开菜单，Esc 关闭。
 [*]卸载：运行 [b]uninstall_mod.bat[/b]，或在 Steam → 属性 → 已安装文件 → 验证游戏文件完整性。
-[*]注意：会修改 app.asar，请勿与其他修改 app.asar 的 Mod 叠加；游戏更新后重新运行 install_mod.bat。已在 v1.11.5 测试。
+[*]注意：会修改 app.asar，请勿与其他修改 app.asar 的 Mod 叠加；游戏更新后重新运行 install_mod.bat。已在 v1.11.5 – v1.11.7 测试（1.11.7 于 2026-12-16 验证）。
 [/list]
 
 [h2]English description & install[/h2]
@@ -54,5 +54,5 @@ This Workshop item is a distribution page only (the Workshop currently supports 
 [*]Run [b]install_mod.bat[/b] (auto-detects the Steam library, backs up app.asar, patches the game and installs the mod).
 [*]Launch the game, start a battle, press [b]F8[/b] to open the menu; Esc closes it.
 [*]Uninstall: run [b]uninstall_mod.bat[/b], or Steam → Properties → Installed Files → Verify integrity of game files.
-[*]Note: edits app.asar — do not stack it with other app.asar mods; re-run install_mod.bat after game updates. Tested on v1.11.5.
+[*]Note: edits app.asar — do not stack it with other app.asar mods; re-run install_mod.bat after game updates. Tested on v1.11.5 - v1.11.7 (v1.11.7 verified 2026-12-16).
 [/list]
