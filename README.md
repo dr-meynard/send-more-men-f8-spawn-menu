@@ -1,12 +1,12 @@
 # SEND MORE MEN — F8 Spawn Point Menu
 
-A standalone auto-spawn mod for **SEND MORE MEN** (Steam AppID 5571410, tested on v1.11.5 - v1.11.7) that lets you feed both sides of any battle from a single in-game **F8** menu.
+**F8 Spawn Point Menu** — a standalone **auto-spawn** mod for SEND MORE MEN (Steam AppID 5571410, tested on v1.11.5 - v1.12.3): press **F8** in battle to feed either or both sides. Pick any army and unit per side, set an interval and unit count per rule, use automatic spawn points, live counts, spawn-now and clear buttons, plus an optional victory delay that keeps the fight going. Includes the 10,000-per-side cap boost and the unit sprite-atlas fix. One-click EXE installer, bilingual (English / Simplified Chinese).
 
 * **Chinese documentation:** [README.zh-CN.md](README.zh-CN.md)
 * **Steam Workshop description:** [WORKSHOP.md](WORKSHOP.md)
 * **Steam Workshop page:** https://steamcommunity.com/sharedfiles/filedetails/?id=3856660175
 * **Repository:** [dr-meynard/send-more-men-f8-spawn-menu](https://github.com/dr-meynard/send-more-men-f8-spawn-menu)
-* **Release:** [v1.0.1](https://github.com/dr-meynard/send-more-men-f8-spawn-menu/releases/tag/v1.0.1)
+* **Release:** [v1.0.2](https://github.com/dr-meynard/send-more-men-f8-spawn-menu/releases/tag/v1.0.2)
 
 All menu text follows the game language (**English / Simplified Chinese**).
 
@@ -30,16 +30,16 @@ All menu text follows the game language (**English / Simplified Chinese**).
 ## Install
 
 1. **Close SEND MORE MEN.**
-2. Unzip this repository **outside** the game folder (or download the release zip).
-3. Run **`install_mod.bat`** (Windows). It auto-detects the Steam library, backs up `app.asar` to `app.asar.bak`, patches the game and copies `mods/` into the game folder.
+2. **One-click:** download **`SMM-F8-SpawnMenu-Installer.exe`** from [Releases](https://github.com/dr-meynard/send-more-men-f8-spawn-menu/releases/tag/v1.0.2) (or the repository root) and double-click it. It auto-detects the Steam library, backs up `app.asar`, patches the game and copies `mods/` into the game folder. Wait for **DONE**.
+3. Alternative: unzip this repository **outside** the game folder and run **`install_mod.bat`** (Windows).
 4. Launch the game from Steam. In a battle press **F8** to open the menu.
 5. To uninstall run **`uninstall_mod.bat`** (restores `app.asar` from the backup and removes `mods/`), or use Steam → Properties → Installed Files → Verify integrity of game files.
 
 Notes:
 
-* The installer modifies `resources/app.asar`; after a **game update** simply run `install_mod.bat` again (it refreshes its vanilla backup automatically).
+* The installer modifies `resources/app.asar`; after a **game update** simply run the installer again (or `install_mod.bat`; it refreshes its vanilla backup automatically).
 * Do **not** stack it with other mods that patch `app.asar`; use one package at a time.
-* Tested on SEND MORE MEN **v1.11.5 - v1.11.7** (Windows; v1.11.7 verified 2026-12-16).
+* Tested on SEND MORE MEN **v1.11.5 - v1.12.3** (Windows; v1.11.7 verified 2026-12-16, v1.12.3 verified 2026-12-21).
 
 ## Quick usage
 
@@ -56,6 +56,7 @@ Run `uninstall_mod.bat` or verify game files in Steam.
 ## Files
 
 * `installer/patch_asar.ps1` — installer/uninstaller (PowerShell 5.1+)
+* `SMM-F8-SpawnMenu-Installer.exe` — one-click installer (self-extracting; same contents as this repository)
 * `install_mod.bat` / `uninstall_mod.bat` — double-click entry points
 * `mods/loader.js` — mod loader (shared bridge loader)
 * `mods/autospawn/index.js` — the F8 menu mod

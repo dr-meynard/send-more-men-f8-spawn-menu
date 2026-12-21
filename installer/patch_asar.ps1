@@ -4,6 +4,7 @@
 )
 
 $ErrorActionPreference = "Stop"
+if (-not $GameDir -and $env:SMM_GAMEDIR) { $GameDir = $env:SMM_GAMEDIR }
 
 function Find-GameDir {
   param([string]$Hint)
@@ -176,7 +177,7 @@ function Patch-IndexHtml {
   $mSb  = Find-NearSym $Text 'get units(){return ' 0 25 'get units\(\)\{return ([A-Za-z0-9_$]+)\}' 'units array (Sb)'
   $mUb  = Find-NearSym $Text 'get army(){return ' 0 25 'get army\(\)\{return ([A-Za-z0-9_$]+)\}' 'sides array (ub)'
   $mBx  = Find-NearSym $Text 'get battle(){return ' 0 25 'get battle\(\)\{return ([A-Za-z0-9_$]+)\}' 'battle state (bX)'
-  $mShe = Find-NearSym $Text '={side:-1,sides:[]' 25 10 'const ([A-Za-z0-9_$]+)=\{side:-1,sides:\[\]' 'command state (She)'
+  $mShe = Find-NearSym $Text '={side:-1,' 25 80 'const ([A-Za-z0-9_$]+)=\{side:-1,[^{}]*?sides:\[\]' 'command state (She)'
   $mMd  = Find-NearSym $Text 'e.y=Math.max(e.y,' 0 30 'e\.y=Math\.max\(e\.y,([A-Za-z0-9_$]+)\(e\.x,e\.z\)\)' 'terrain height (md)'
   $mEd  = Find-NearSym $Text '=112,' 20 20 '([A-Za-z0-9_$]+)=112,([A-Za-z0-9_$]+)=70;' 'map bounds (Ed/cd)'
 
@@ -223,35 +224,52 @@ function Patch-IndexHtml {
     $capPos = $Text.IndexOf('new URLSearchParams(', $capPos + 20)
   }
 
-  # 6. Unit sprite atlas: only hold cells for on-screen units and recycle off-screen ones.
-  #    Vanilla allocates one atlas cell per unit forever (dead bodies keep theirs until despawn),
-  #    and the atlas is capped by maxTextureSize (21 cols x 170 rows = 3570 cells on 16K GPUs).
-  #    With the raised 10,000/side cap, units past ~3570 never get a cell and are simply skipped
-  #    by the renderer (they still fight, but their sprites disappear). Moving allocation after the
-  #    frustum test and freeing cells when off-screen keeps the atlas bounded by visible units.
-  $mStack = [regex]::Match($Text, 'e\.gone\)\{e\.cell>=0&&\(([A-Za-z0-9_$]+)\.push\(e\.cell\),e\.cell=-1\)')
-  $mAtlas = [regex]::Match($Text, 'if\(e\.cell<0\)\{if\(!([A-Za-z0-9_$]+)\(e\)\)\{\(e\.v3\|\|e\.fly\)&&([A-Za-z0-9_$]+)\(e,A\);continue\}e\.dirty=!0\}if\(([A-Za-z0-9_$]+)\.center\.set\(e\.x,e\.y\+1,e\.z\),\3\.radius=2\.6\*e\.sc,!([A-Za-z0-9_$]+)\.intersectsSphere\(\3\)\)\{e\.vis=!1,\(e\.v3\|\|e\.fly\)&&\2\(e,A\);continue\}')
-  if (-not $mStack.Success -or -not $mAtlas.Success) {
-    throw "Could not locate unit atlas allocation loop in app/index.html"
-  }
-  $sStack = $mStack.Groups[1].Value
-  $sQh = $mAtlas.Groups[1].Value
-  $sDke = $mAtlas.Groups[2].Value
-  $sYl = $mAtlas.Groups[3].Value
-  $sFr = $mAtlas.Groups[4].Value
-  $atlasOld = $mAtlas.Value
-  $atlasNew = "if(" + $sYl + ".center.set(e.x,e.y+1,e.z)," + $sYl + ".radius=2.6*e.sc,!" + $sFr + ".intersectsSphere(" + $sYl + ")){e.vis=!1,e.cell>=0&&(" + $sStack + ".push(e.cell),e.cell=-1),(e.v3||e.fly)&&" + $sDke + "(e,A);continue}if(e.cell<0){if(!" + $sQh + "(e)){(e.v3||e.fly)&&" + $sDke + "(e,A);continue}e.dirty=!0}"
-  $Text = $Text.Replace($atlasOld, $atlasNew)
+  # 3. Unit sprite atlas: only hold cells for on-screen units and recycle off-screen ones.
+  #    Vanilla allocates one atlas cell per unit forever (dead bodies keep theirs until despawn).
+  #    Very large battles run out of cells and units past the cap are silently skipped by the
+  #    renderer (they still fight, invisible). Moving allocation after the frustum test and
+  #    freeing cells when off-screen keeps the atlas bounded by visible units.
+  #    Supports 1.11.x (const atlas) and 1.12.3+ (dynamic growable atlas).
+  $mStackOld = [regex]::Match($Text, 'e\.gone\)\{e\.cell>=0&&\(([A-Za-z0-9_$]+)\.push\(e\.cell\),e\.cell=-1\)')
+  if ($mStackOld.Success) {
+    $mAtlas = [regex]::Match($Text, 'if\(e\.cell<0\)\{if\(!([A-Za-z0-9_$]+)\(e\)\)\{\(e\.v3\|\|e\.fly\)&&([A-Za-z0-9_$]+)\(e,A\);continue\}e\.dirty=!0\}if\(([A-Za-z0-9_$]+)\.center\.set\(e\.x,e\.y\+1,e\.z\),\3\.radius=2\.6\*e\.sc,!([A-Za-z0-9_$]+)\.intersectsSphere\(\3\)\)\{e\.vis=!1,\(e\.v3\|\|e\.fly\)&&\2\(e,A\);continue\}')
+    if (-not $mAtlas.Success) { throw "Could not locate unit atlas allocation loop in app/index.html" }
+    $sStack = $mStackOld.Groups[1].Value
+    $sQh = $mAtlas.Groups[1].Value
+    $sDke = $mAtlas.Groups[2].Value
+    $sYl = $mAtlas.Groups[3].Value
+    $sFr = $mAtlas.Groups[4].Value
+    $atlasOld = $mAtlas.Value
+    $atlasNew = "if(" + $sYl + ".center.set(e.x,e.y+1,e.z)," + $sYl + ".radius=2.6*e.sc,!" + $sFr + ".intersectsSphere(" + $sYl + ")){e.vis=!1,e.cell>=0&&(" + $sStack + ".push(e.cell),e.cell=-1),(e.v3||e.fly)&&" + $sDke + "(e,A);continue}if(e.cell<0){if(!" + $sQh + "(e)){(e.v3||e.fly)&&" + $sDke + "(e,A);continue}e.dirty=!0}"
+    $Text = $Text.Replace($atlasOld, $atlasNew)
 
-  # Double atlas width (2048 -> 4096, 21 -> 42 cells per row) so the cell cap rises
-  # from 3570 to 7140 on 16K-texture GPUs (and 1785 -> 3570 on 8K GPUs).
-  $mAtlasConst = [regex]::Match($Text, 'const ([A-Za-z0-9_$]+)=2048,([A-Za-z0-9_$]+)=21,([A-Za-z0-9_$]+)=96;')
-  if (-not $mAtlasConst.Success) {
-    throw "Could not locate unit atlas constants in app/index.html"
+    # Double atlas width (2048 -> 4096, 21 -> 42 cells per row) so the cell cap rises
+    # from 3570 to 7140 on 16K-texture GPUs (and 1785 -> 3570 on 8K GPUs).
+    $mAtlasConst = [regex]::Match($Text, 'const ([A-Za-z0-9_$]+)=2048,([A-Za-z0-9_$]+)=21,([A-Za-z0-9_$]+)=96;')
+    if (-not $mAtlasConst.Success) { throw "Could not locate unit atlas constants in app/index.html" }
+    $atlasConstOld = $mAtlasConst.Value
+    $atlasConstNew = "const " + $mAtlasConst.Groups[1].Value + "=4096," + $mAtlasConst.Groups[2].Value + "=42," + $mAtlasConst.Groups[3].Value + "=96;"
+    $Text = $Text.Replace($atlasConstOld, $atlasConstNew)
+  } else {
+    # 1.12.3+: atlas cells come from a dynamic pool that grows by doubling rows up to a cap.
+    # Let rows grow to the GPU texture height limit (e.g. 49 cols x 170 rows on 16K GPUs)
+    # and free cells of units that leave the frustum.
+    $mStackNew = [regex]::Match($Text, 'if\(([A-Za-z0-9_$]+)\.gone\)\{\1\.cell>=0&&\(([A-Za-z0-9_$]+)\.push\(\1\.cell\),\1\.cell=-1\)')
+    $mAtlasNew = [regex]::Match($Text, 'if\(([A-Za-z0-9_$]+)\.cell<0\)\{if\(!([A-Za-z0-9_$]+)\(\1\)\)\{([^{}]*?);continue\}\1\.dirty=!0\}if\(([A-Za-z0-9_$]+)\.center\.set\(\1\.x,\1\.y\+1,\1\.z\),\4\.radius=2\.6\*\1\.sc,!([A-Za-z0-9_$]+)\.intersectsSphere\(\4\)\)\{\1\.vis=!1,([^{}]*?);continue\}')
+    if (-not $mStackNew.Success -or -not $mAtlasNew.Success) { throw "Could not locate unit atlas allocation loop in app/index.html" }
+    $sU = $mAtlasNew.Groups[1].Value
+    $sAlloc = $mAtlasNew.Groups[2].Value
+    $sPre = $mAtlasNew.Groups[3].Value
+    $sCen = $mAtlasNew.Groups[4].Value
+    $sFru = $mAtlasNew.Groups[5].Value
+    $sPost = $mAtlasNew.Groups[6].Value
+    $sFree = $mStackNew.Groups[2].Value
+    $atlasNew2 = 'if(' + $sCen + '.center.set(' + $sU + '.x,' + $sU + '.y+1,' + $sU + '.z),' + $sCen + '.radius=2.6*' + $sU + '.sc,!' + $sFru + '.intersectsSphere(' + $sCen + ')){' + $sU + '.vis=!1,' + $sU + '.cell>=0&&(' + $sFree + '.push(' + $sU + '.cell),' + $sU + '.cell=-1),' + $sPost + ';continue}if(' + $sU + '.cell<0){if(!' + $sAlloc + '(' + $sU + ')){' + $sPre + ';continue}' + $sU + '.dirty=!0}'
+    $Text = $Text.Replace($mAtlasNew.Value, $atlasNew2)
+    $mRowCap = [regex]::Match($Text, 'IR=n\?85:t')
+    if (-not $mRowCap.Success) { throw "Could not locate unit atlas row cap in app/index.html" }
+    $Text = $Text.Replace($mRowCap.Value, 'IR=t')
   }
-  $atlasConstOld = $mAtlasConst.Value
-  $atlasConstNew = "const " + $mAtlasConst.Groups[1].Value + "=4096," + $mAtlasConst.Groups[2].Value + "=42," + $mAtlasConst.Groups[3].Value + "=96;"
-  $Text = $Text.Replace($atlasConstOld, $atlasConstNew)
 
   # 11. Menu key hook: the game installs window keydown capture listeners that swallow
   #     keys like F8/Escape before late mod listeners run. Install a small early capture
